@@ -66,6 +66,12 @@ export class ManageModalitesComponent implements OnInit {
         }
     }
 
+    newClass() {
+        if (this.selected) {
+            this.router.navigate(['/manage-modalites', this.selected.id, 'classes', 'new']);
+        }
+    }
+
     deleteSelected() {
         if (!this.selected) return;
         try {

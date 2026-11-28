@@ -68,13 +68,13 @@ export interface NewModality {
 }
 
 const ORIGINAL_MODALITIES: Modality[] = [
-    { id: '1', name: 'Futsal Sub-15', icon: 'pi pi-circle-fill', iconBg: '#EAF1FB', iconColor: '#2563A8', classesCount: 3, studentsCount: 45, active: true },
-    { id: '2', name: 'Natação Adulto', icon: 'pi pi-circle-fill', iconBg: '#E1F5EE', iconColor: '#0F7A4E', classesCount: 2, studentsCount: 43, active: true },
-    { id: '3', name: 'Vôlei', icon: 'pi pi-circle-fill', iconBg: '#FAEEDA', iconColor: '#8A5A00', classesCount: 2, studentsCount: 31, active: true },
-    { id: '4', name: 'Ginástica', icon: 'pi pi-circle-fill', iconBg: '#F1EFEC', iconColor: '#6B6558', classesCount: 2, studentsCount: 30, active: false },
-    { id: '5', name: 'Tênis', icon: 'pi pi-circle-fill', iconBg: '#FAEEDA', iconColor: '#8A5A00', classesCount: 2, studentsCount: 31, active: true },
-    { id: '6', name: 'Basquete', icon: 'pi pi-circle-fill', iconBg: '#FAEEDA', iconColor: '#8A5A00', classesCount: 2, studentsCount: 31, active: false },
-    { id: '7', name: 'Xadrez', icon: 'pi pi-circle-fill', iconBg: '#FAEEDA', iconColor: '#8A5A00', classesCount: 2, studentsCount: 31, active: true }
+    { id: '1', name: 'Futsal Sub-15', icon: 'pi pi-circle-fill', iconBg: '#EAF1FB', iconColor: '#2563A8', classesCount: 3, studentsCount: 45, active: true, minAge: 13, maxAge: 15, monthlyAbsenceLimit: 4, hubId: '1', hubName: 'Sede (Centro)' },
+    { id: '2', name: 'Natação Adulto', icon: 'pi pi-circle-fill', iconBg: '#E1F5EE', iconColor: '#0F7A4E', classesCount: 2, studentsCount: 43, active: true, minAge: 18, maxAge: 59, monthlyAbsenceLimit: 3, hubId: '2', hubName: 'Polo Pedregulho' },
+    { id: '3', name: 'Vôlei', icon: 'pi pi-circle-fill', iconBg: '#FAEEDA', iconColor: '#8A5A00', classesCount: 2, studentsCount: 31, active: true, minAge: 12, maxAge: 17, monthlyAbsenceLimit: 4, hubId: '3', hubName: 'Polo Campo do Galvão' },
+    { id: '4', name: 'Ginástica', icon: 'pi pi-circle-fill', iconBg: '#F1EFEC', iconColor: '#6B6558', classesCount: 2, studentsCount: 30, active: false, minAge: 6, maxAge: 12, monthlyAbsenceLimit: 4, hubId: '1', hubName: 'Sede (Centro)' },
+    { id: '5', name: 'Tênis', icon: 'pi pi-circle-fill', iconBg: '#FAEEDA', iconColor: '#8A5A00', classesCount: 2, studentsCount: 31, active: true, minAge: 10, maxAge: 17, monthlyAbsenceLimit: 3, hubId: '2', hubName: 'Polo Pedregulho' },
+    { id: '6', name: 'Basquete', icon: 'pi pi-circle-fill', iconBg: '#FAEEDA', iconColor: '#8A5A00', classesCount: 2, studentsCount: 31, active: false, minAge: 12, maxAge: 17, monthlyAbsenceLimit: 4, hubId: '3', hubName: 'Polo Campo do Galvão' },
+    { id: '7', name: 'Xadrez', icon: 'pi pi-circle-fill', iconBg: '#FAEEDA', iconColor: '#8A5A00', classesCount: 2, studentsCount: 31, active: true, minAge: 7, maxAge: 17, monthlyAbsenceLimit: 5, hubId: '1', hubName: 'Sede (Centro)' }
 ];
 
 const ORIGINAL_CLASSES: ClassGroup[] = [

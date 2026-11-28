@@ -119,6 +119,7 @@
         @if (selected.classesCount === 0) {
         <p-button label="Excluir" icon="pi pi-trash" severity="danger" [outlined]="true"
             (onClick)="confirmingDelete = true" />
+        <p-button label="Cadastrar turma" icon="pi pi-plus" (onClick)="newClass()" />
         } @else {
         <p-button label="Ver turmas" icon="pi pi-arrow-right" iconPos="right" (onClick)="viewClasses()" />
         }
