@@ -37,7 +37,7 @@ export class ManageModalitesComponent implements OnInit {
     ];
 
     ngOnInit() {
-        this.modalities = this.store.list();
+        this.modalities = this.store.listWithClassTotals();
     }
 
     get filteredModalities(): Modality[] {
@@ -70,7 +70,7 @@ export class ManageModalitesComponent implements OnInit {
         if (!this.selected) return;
         try {
             this.store.remove(this.selected.id);
-            this.modalities = this.store.list();
+            this.modalities = this.store.listWithClassTotals();
             this.closeDetails();
         } catch (error) {
             this.errorMessage = error instanceof Error ? error.message : 'Falha ao excluir.';
@@ -86,7 +86,7 @@ export class ManageModalitesComponent implements OnInit {
         this.errorMessage = '';
         try {
             this.store.setActive(modality.id, !modality.active);
-            this.modalities = this.store.list();
+            this.modalities = this.store.listWithClassTotals();
         } catch (error) {
             this.errorMessage = error instanceof Error ? error.message : 'Falha ao mudar o status.';
         }

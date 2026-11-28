@@ -52,6 +52,16 @@ export const routes: Routes = [
     },
 
     {
+        path: 'manage-modalites/:id/classes/new',
+        loadComponent: () => import('./features/admins/modalites/class-form/class-form.component').then(m => m.ClassFormComponent)
+    },
+
+    {
+        path: 'manage-modalites/:id/classes/:turmaId',
+        loadComponent: () => import('./features/admins/modalites/class-form/class-form.component').then(m => m.ClassFormComponent)
+    },
+
+    {
         path: 'manage-modalites/new-modality',
         loadComponent: () => import('./features/admins/modalites/new-modality/new-modality.component').then(m => m.NewModalityComponent)
     },

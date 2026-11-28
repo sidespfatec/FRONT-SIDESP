@@ -1,20 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 
-export interface ClassGroup {
-    id: string;
-    name: string;
-    teacher: string;
-    location: string;
-    start: string;
-    end: string;
-    days: number[];
-    enrolled: number;
-    capacity: number;
-    waiting: number;
-}
+import { ClassGroup, ModalityDemoStore } from '../modality-demo.store';
 
 interface ScheduleCell {
     classGroup: ClassGroup | null;
@@ -34,32 +23,36 @@ interface ScheduleRow {
 })
 export class ClassesComponent implements OnInit {
 
+    private readonly route = inject(ActivatedRoute);
+    private readonly router = inject(Router);
+    private readonly store = inject(ModalityDemoStore);
+
     readonly weekDays = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex'];
     readonly dayNames = ['segunda', 'terça', 'quarta', 'quinta', 'sexta'];
 
-    modalityName = 'Futsal Sub-15';
-    modalityIcon = 'pi pi-flag';
+    modalityId = '';
+    modalityName = '';
+    modalityIcon = 'pi pi-circle-fill';
     modalityIconBg = '#EAF1FB';
     modalityIconColor = '#2563A8';
 
-    classes: ClassGroup[] = [
-        {
-            id: '1', name: 'Turma A, manhã', teacher: 'Carlos Souza', location: 'Quadra 1',
-            start: '08:00', end: '09:00', days: [0, 2], enrolled: 20, capacity: 20, waiting: 8
-        },
-        {
-            id: '2', name: 'Turma B, tarde', teacher: 'Ana Martins', location: 'Quadra 2',
-            start: '14:00', end: '15:00', days: [1, 3], enrolled: 15, capacity: 20, waiting: 0
-        },
-        {
-            id: '3', name: 'Turma C, noite', teacher: 'Carlos Souza', location: 'Quadra 1',
-            start: '19:00', end: '20:00', days: [4], enrolled: 10, capacity: 20, waiting: 0
-        }
-    ];
-
-    constructor(private route: ActivatedRoute, private router: Router) { }
+    classes: ClassGroup[] = [];
+    errorMessage = '';
 
     ngOnInit(): void {
+        this.modalityId = this.route.snapshot.paramMap.get('id') ?? '';
+        const modality = this.store.byId(this.modalityId);
+
+        if (!modality) {
+            this.router.navigate(['/manage-modalites']);
+            return;
+        }
+
+        this.modalityName = modality.name;
+        this.modalityIcon = modality.icon;
+        this.modalityIconBg = modality.iconBg;
+        this.modalityIconColor = modality.iconColor;
+        this.carregar();
     }
 
     get totalCapacity(): number {
@@ -74,16 +67,16 @@ export class ClassesComponent implements OnInit {
         return this.classes.reduce((soma, t) => soma + t.waiting, 0);
     }
 
-    get waitingClass(): ClassGroup | undefined {
-        return this.classes.find(t => t.waiting > 0);
+    get activeClasses(): ClassGroup[] {
+        return this.classes.filter(t => t.active);
     }
 
     get schedule(): ScheduleRow[] {
-        const horas = [...new Set(this.classes.map(t => t.start))].sort();
+        const horas = [...new Set(this.activeClasses.map(t => t.start))].sort();
         return horas.map(hora => ({
             hour: hora,
             cells: this.weekDays.map((_, dia) => ({
-                classGroup: this.classes.find(t => t.start === hora && t.days.includes(dia)) ?? null
+                classGroup: this.activeClasses.find(t => t.start === hora && t.days.includes(dia)) ?? null
             }))
         }));
     }
@@ -114,15 +107,29 @@ export class ClassesComponent implements OnInit {
         this.router.navigate(['/manage-modalites']);
     }
 
-    openClass(classGroup: ClassGroup): void {
-    }
-
     newClass(): void {
+        this.router.navigate(['/manage-modalites', this.modalityId, 'classes', 'new']);
     }
 
-    takeAttendance(classGroup: ClassGroup): void {
+    openClass(classGroup: ClassGroup): void {
+        this.router.navigate(['/manage-modalites', this.modalityId, 'classes', classGroup.id]);
+    }
+
+    toggleActive(classGroup: ClassGroup): void {
+        this.errorMessage = '';
+        try {
+            this.store.setClassActive(classGroup.id, !classGroup.active);
+            this.carregar();
+        } catch (error) {
+            this.errorMessage = error instanceof Error ? error.message : 'Não foi possível alterar a situação.';
+        }
     }
 
     viewStudents(classGroup: ClassGroup): void {
+        this.router.navigate(['/admin/alunos'], { queryParams: { turma: classGroup.id } });
+    }
+
+    private carregar(): void {
+        this.classes = this.store.classesOf(this.modalityId);
     }
 }

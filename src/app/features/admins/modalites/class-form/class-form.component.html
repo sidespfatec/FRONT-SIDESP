@@ -1,0 +1,82 @@
+<div class="card-container">
+    <p-card>
+        <h1 class="title-class">{{ titulo }}</h1>
+        <p class="class-tip">Modalidade: <strong>{{ modalityName }}</strong></p>
+
+        @if (errorMessage) {
+        <p class="class-alert" role="alert">{{ errorMessage }}</p>
+        }
+
+        <form class="class-form" (ngSubmit)="save()">
+            <div class="class-field">
+                <label for="name">Nome da turma</label>
+                <input id="name" name="name" pInputText [(ngModel)]="name" maxlength="60"
+                    placeholder="Ex.: Turma A, manhã" />
+            </div>
+
+            <div class="form-grid">
+                <div class="class-field">
+                    <label for="teacher">Professor responsável</label>
+                    <p-select inputId="teacher" name="teacher" [options]="teachers" optionLabel="name"
+                        optionValue="name" [(ngModel)]="teacher" placeholder="Selecione" appendTo="body" />
+                </div>
+
+                <div class="class-field">
+                    <label for="hub">Polo esportivo</label>
+                    <p-select inputId="hub" name="hub" [options]="hubs" optionLabel="name" optionValue="id"
+                        [(ngModel)]="hubId" placeholder="Selecione um polo" appendTo="body" />
+                </div>
+            </div>
+
+            <div class="class-field">
+                <label for="location">Local</label>
+                <input id="location" name="location" pInputText [(ngModel)]="location" maxlength="40"
+                    placeholder="Ex.: Quadra 1" />
+            </div>
+
+            <div class="class-field">
+                <label for="days">Dias da semana</label>
+                <p-multiselect inputId="days" name="days" [options]="weekDays" optionLabel="label"
+                    optionValue="value" [(ngModel)]="days" display="chip" placeholder="Selecione os dias"
+                    appendTo="body" />
+            </div>
+
+            <div class="form-grid">
+                <div class="class-field">
+                    <label for="start">Início</label>
+                    <input id="start" name="start" pInputText type="time" [(ngModel)]="start" />
+                </div>
+
+                <div class="class-field">
+                    <label for="end">Término</label>
+                    <input id="end" name="end" pInputText type="time" [(ngModel)]="end" />
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="class-field">
+                    <label for="capacity">Vagas</label>
+                    <input id="capacity" name="capacity" pInputText type="number" min="1" max="60" step="1"
+                        [(ngModel)]="capacity" />
+                </div>
+
+                <div class="class-field">
+                    <label for="monthlyAbsenceLimit">Limite de faltas mensais</label>
+                    <input id="monthlyAbsenceLimit" name="monthlyAbsenceLimit" pInputText type="number" min="0"
+                        max="31" step="1" [(ngModel)]="monthlyAbsenceLimit" />
+                </div>
+            </div>
+
+            @if (!editando) {
+            <p class="class-tip">
+                A turma será cadastrada como <strong>ativa</strong> e poderá ser inativada na listagem.
+            </p>
+            }
+
+            <div class="class-actions">
+                <p-button label="Cancelar" severity="secondary" [text]="true" type="button" (onClick)="cancel()" />
+                <p-button [label]="editando ? 'Salvar' : 'Cadastrar'" icon="pi pi-check" type="submit" />
+            </div>
+        </form>
+    </p-card>
+</div>

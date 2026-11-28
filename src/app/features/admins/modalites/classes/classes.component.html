@@ -5,6 +5,10 @@
         <i class="pi pi-angle-left"></i>Modalidades
     </button>
 
+    @if (errorMessage) {
+    <p class="class-alert" role="alert">{{ errorMessage }}</p>
+    }
+
     <div class="title-row">
         <div class="title-text">
             <h1 class="modality-name">{{ modalityName }}</h1>
@@ -53,16 +57,19 @@
         <h2 class="section-title">As turmas</h2>
 
         @for (classGroup of classes; track classGroup.id) {
-        <article class="class-item">
+        <article class="class-item" [class.is-inactive]="!classGroup.active">
             <div class="class-head">
                 <span class="class-name" (click)="openClass(classGroup)">{{ classGroup.name }}</span>
+                @if (!classGroup.active) {
+                <span class="inactive-note">Inativa</span>
+                }
                 @if (classGroup.waiting) {
                 <span class="waiting-note">{{ classGroup.waiting }} na lista de espera</span>
                 }
             </div>
 
             <p class="class-when">{{ whenLabel(classGroup) }}</p>
-            <p class="class-who">{{ classGroup.teacher }}, {{ classGroup.location }}</p>
+            <p class="class-who">{{ classGroup.teacher }}, {{ classGroup.location }}, {{ classGroup.hubName }}</p>
 
             <p class="class-seats">
                 {{ classGroup.enrolled }} de {{ classGroup.capacity }} alunos,
@@ -73,9 +80,15 @@
                 }
             </p>
 
+            <p class="class-rule">Limite de {{ classGroup.monthlyAbsenceLimit }} faltas por mês</p>
+
             <div class="class-actions">
-                <p-button label="Fazer chamada" icon="pi pi-check-circle" [outlined]="true" size="small"
-                    (onClick)="takeAttendance(classGroup)" />
+                <p-button label="Editar" icon="pi pi-pencil" [outlined]="true" size="small"
+                    (onClick)="openClass(classGroup)" />
+                <p-button [label]="classGroup.active ? 'Inativar' : 'Reativar'"
+                    [icon]="classGroup.active ? 'pi pi-ban' : 'pi pi-replay'"
+                    [severity]="classGroup.active ? 'danger' : 'success'" [text]="true" size="small"
+                    (onClick)="toggleActive(classGroup)" />
                 <p-button label="Ver alunos" [text]="true" size="small" (onClick)="viewStudents(classGroup)" />
             </div>
         </article>

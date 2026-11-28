@@ -316,3 +316,31 @@
     clip: rect(0 0 0 0);
     white-space: nowrap;
 }
+
+.class-alert {
+    margin: 0 0 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.625rem;
+    background: var(--red-100, #fee2e2);
+    color: var(--red-700, #991b1b);
+    font-size: 0.875rem;
+}
+
+.class-item.is-inactive {
+    opacity: 0.62;
+}
+
+.inactive-note {
+    padding: 0.125rem 0.5rem;
+    border-radius: 999px;
+    background: var(--gray-100, #f1f5f9);
+    color: var(--color-text-secondary, #64748b);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.class-rule {
+    margin: 0.25rem 0 0;
+    font-size: 0.8125rem;
+    color: var(--color-text-muted, #94a3b8);
+}
