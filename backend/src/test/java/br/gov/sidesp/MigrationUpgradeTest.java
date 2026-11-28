@@ -40,7 +40,7 @@ class MigrationUpgradeTest {
           statement.execute("INSERT INTO polos(pol_des) VALUES('Polo legado')");
         }
         var flyway = Flyway.configure().dataSource(url, user, password).load();
-        assertThat(flyway.migrate().migrationsExecuted).isEqualTo(1);
+        assertThat(flyway.migrate().migrationsExecuted).isEqualTo(2);
         assertThat(flyway.migrate().migrationsExecuted).isZero();
         try (var target = DriverManager.getConnection(url, user, password);
             var statement = target.createStatement()) {
