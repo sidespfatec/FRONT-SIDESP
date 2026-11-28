@@ -396,12 +396,12 @@ class AuthIntegrationTest {
   }
 
   /**
-   * Confirma três migrations,32 tabelas+histórico, repetição sem novas DDL e recusa de acesso HTTP
+   * Confirma cinco migrations, 35 tabelas e histórico, repetição sem novas DDL e recusa de acesso HTTP
    * nãoautenticado.
    */
   @Test
   void migrationsCompleteAndRepeatSafe() {
-    assertThat(flyway.info().applied()).hasSize(4);
+    assertThat(flyway.info().applied()).hasSize(5);
     assertThat(flyway.migrate().migrationsExecuted).isZero();
     assertThat(
             db.queryForObject(
